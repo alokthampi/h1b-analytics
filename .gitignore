@@ -221,3 +221,43 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local source data
+data/raw/
+data/reference/
+data/staging/
+data/exports/
+
+# Data files
+*.xlsx
+*.xls
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# Python
+__pycache__/
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Frontend
+node_modules/
+dist/
+
+# Databricks
+.databricks/
+
+# dbt
+target/
+dbt_packages/
+logs/
+
+# AI models and tracking
+mlruns/
+models_cache/
