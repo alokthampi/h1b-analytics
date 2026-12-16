@@ -208,6 +208,11 @@ cython_debug/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
 
+# Temporary files and pytest cache staging
+*.tmp
+*.temp
+pytest-cache-files-*/
+
 # Ruff stuff:
 .ruff_cache/
 
@@ -252,6 +257,7 @@ dist/
 
 # Databricks
 .databricks/
+.databrickscfg
 
 # dbt
 target/
