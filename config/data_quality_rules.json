@@ -1,0 +1,424 @@
+{
+  "version": "2.4.0",
+  "categorical_top_n": 20,
+  "rules": [
+    {
+      "id": "CASE_PRESENT",
+      "description": "Case reference is populated",
+      "families": [
+        "disclosure",
+        "worksites",
+        "appendix_a"
+      ],
+      "scope": "case_number",
+      "check": "present",
+      "classification": "potential_anomaly",
+      "severity": "review",
+      "rationale": "A missing reference prevents application-level attribution.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Record_Layout_FY2026_Q4.pdf"
+    },
+    {
+      "id": "CASE_SHAPE",
+      "description": "Case reference follows the observed OFLC identifier shape",
+      "families": [
+        "disclosure",
+        "worksites",
+        "appendix_a"
+      ],
+      "scope": "case_number",
+      "check": "regex",
+      "classification": "exploratory_observation",
+      "severity": "information",
+      "rationale": "The layouts define the identifier without specifying a historical grammar.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Record_Layout_FY2026_Q4.pdf",
+      "pattern": "I-[0-9]{3}-[0-9]{5}-[0-9]{6}"
+    },
+    {
+      "id": "STATUS_DOMAIN",
+      "description": "Status belongs to the documented decision domain",
+      "families": [
+        "disclosure"
+      ],
+      "scope": "case_status",
+      "check": "domain",
+      "classification": "source_confirmed",
+      "severity": "warning",
+      "rationale": "Verified matching layouts enumerate these status values.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/H-1B_FY19_Record_Layout.pdf",
+      "values": [
+        "CERTIFIED",
+        "CERTIFIED-WITHDRAWN",
+        "DENIED",
+        "WITHDRAWN"
+      ],
+      "minimum_year": 2019
+    },
+    {
+      "id": "VISA_DOMAIN",
+      "description": "Visa classification belongs to the documented disclosure domain",
+      "families": [
+        "disclosure"
+      ],
+      "scope": "visa_class",
+      "check": "domain",
+      "classification": "source_confirmed",
+      "severity": "warning",
+      "rationale": "The release family includes H-1B, E-3 and H-1B1 source classifications.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Record_Layout_FY2026_Q4.pdf",
+      "values": [
+        "H-1B",
+        "E-3 AUSTRALIAN",
+        "H-1B1 CHILE",
+        "H-1B1 SINGAPORE"
+      ],
+      "minimum_year": 2019
+    },
+    {
+      "id": "FULL_TIME_DOMAIN",
+      "description": "Full-time indicator uses the documented Y or N codes",
+      "families": [
+        "disclosure"
+      ],
+      "scope": "full_time_position",
+      "check": "domain",
+      "classification": "source_confirmed",
+      "severity": "warning",
+      "rationale": "The layout describes the two form responses.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Record_Layout_FY2026_Q4.pdf",
+      "values": [
+        "Y",
+        "N"
+      ],
+      "minimum_year": 2020
+    },
+    {
+      "id": "REPRESENTATION_DOMAIN",
+      "description": "Agent representation indicator uses Y or N",
+      "families": [
+        "disclosure"
+      ],
+      "scope": "agent_representing_employer",
+      "check": "domain",
+      "classification": "source_confirmed",
+      "severity": "warning",
+      "rationale": "The layout defines the binary representation indicator.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Record_Layout_FY2026_Q4.pdf",
+      "values": [
+        "Y",
+        "N"
+      ],
+      "minimum_year": 2020
+    },
+    {
+      "id": "EMPLOYER_PRESENT",
+      "description": "Employer name is populated",
+      "families": [
+        "disclosure"
+      ],
+      "scope": "employer_name",
+      "check": "present",
+      "classification": "potential_anomaly",
+      "severity": "review",
+      "rationale": "The employer name describes the filer.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Record_Layout_FY2026_Q4.pdf"
+    },
+    {
+      "id": "EMPLOYER_FEIN_SHAPE",
+      "description": "Populated employer or law firm FEIN resembles nine digits",
+      "families": [
+        "disclosure"
+      ],
+      "scope": "(?:employer|lawfirm_business)_fein",
+      "check": "regex",
+      "classification": "exploratory_observation",
+      "severity": "information",
+      "rationale": "Storage, masking and formatting may vary across releases.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Record_Layout_FY2026_Q4.pdf",
+      "pattern": "[0-9]{2}-?[0-9]{7}"
+    },
+    {
+      "id": "EMPLOYER_LOCATION",
+      "description": "Employer city and country are populated",
+      "families": [
+        "disclosure"
+      ],
+      "scope": "employer_(?:city|country)",
+      "check": "present",
+      "classification": "potential_anomaly",
+      "severity": "review",
+      "rationale": "City and country are useful for contextual employer geography.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Record_Layout_FY2026_Q4.pdf"
+    },
+    {
+      "id": "EMPLOYER_COUNTRY_SHAPE",
+      "description": "Employer country contains letters and ordinary punctuation",
+      "families": [
+        "disclosure"
+      ],
+      "scope": "employer_country",
+      "check": "regex",
+      "classification": "exploratory_observation",
+      "severity": "information",
+      "rationale": "Country may be represented by a name or code. This tests lexical shape only.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Record_Layout_FY2026_Q4.pdf",
+      "pattern": "[\\p{L}][\\p{L}\\p{M} .,'’()&-]*"
+    },
+    {
+      "id": "OCCUPATION_PRESENT",
+      "description": "Occupation or job title is populated",
+      "families": [
+        "disclosure"
+      ],
+      "scope": "(?:job_title|soc_name|soc_title)",
+      "check": "present",
+      "classification": "potential_anomaly",
+      "severity": "review",
+      "rationale": "An unavailable title limits occupation analysis.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Record_Layout_FY2026_Q4.pdf"
+    },
+    {
+      "id": "SOC_SHAPE",
+      "description": "Populated SOC code resembles SOC or extended O*NET notation",
+      "families": [
+        "disclosure"
+      ],
+      "scope": "soc_code",
+      "check": "regex",
+      "classification": "exploratory_observation",
+      "severity": "information",
+      "rationale": "This is a shape check without a release-specific SOC reference table.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Record_Layout_FY2026_Q4.pdf",
+      "pattern": "[0-9]{2}-?[0-9]{4}(?:\\.[0-9]{1,2})?"
+    },
+    {
+      "id": "NAICS_SHAPE",
+      "description": "Populated NAICS code is four to six digits",
+      "families": [
+        "disclosure"
+      ],
+      "scope": "naics_code",
+      "check": "regex",
+      "classification": "exploratory_observation",
+      "severity": "information",
+      "rationale": "Inspect aggregation levels, malformed and legacy values separately.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Record_Layout_FY2026_Q4.pdf",
+      "pattern": "[0-9]{4,6}"
+    },
+    {
+      "id": "WORKSITE_LOCATION",
+      "description": "City and state are populated on a represented worksite",
+      "families": [
+        "disclosure",
+        "worksites"
+      ],
+      "scope": "worksite_(?:city|state)(?:_[1-9][0-9]*)?",
+      "check": "present",
+      "classification": "potential_anomaly",
+      "severity": "review",
+      "rationale": "For numbered groups this rule is applicable only when the same slot has another site value.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Worksites_Record_Layout_FY2026_Q4.pdf",
+      "worksite_context": true
+    },
+    {
+      "id": "STATE_SHAPE",
+      "description": "State or jurisdiction looks like a two-letter code",
+      "families": [
+        "disclosure",
+        "worksites"
+      ],
+      "scope": "(?:employer_state|worksite_state(?:_[1-9][0-9]*)?)",
+      "check": "regex",
+      "classification": "exploratory_observation",
+      "severity": "information",
+      "rationale": "Names, foreign regions and historical territory representations can be legitimate.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Worksites_Record_Layout_FY2026_Q4.pdf",
+      "pattern": "[A-Za-z]{2}"
+    },
+    {
+      "id": "POSTAL_SHAPE",
+      "description": "US-context postal code resembles five or nine digits",
+      "families": [
+        "disclosure",
+        "worksites"
+      ],
+      "scope": "(?:employer_postal_code|worksite_postal_code(?:_[1-9][0-9]*)?)",
+      "check": "us_postal",
+      "classification": "exploratory_observation",
+      "severity": "information",
+      "rationale": "Leading zeros can disappear in numeric Excel cells and foreign addresses use different formats.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Worksites_Record_Layout_FY2026_Q4.pdf",
+      "pattern": "[0-9]{5}(?:-?[0-9]{4})?"
+    },
+    {
+      "id": "WAGE_UNITS",
+      "description": "Populated wage unit matches a common reported pay interval",
+      "families": [
+        "disclosure",
+        "worksites"
+      ],
+      "scope": "(?:wage_unit_of_pay|pw_unit_of_pay)(?:_[1-9][0-9]*)?",
+      "check": "domain",
+      "classification": "exploratory_observation",
+      "severity": "information",
+      "rationale": "Historical capitalization, abbreviations and source sentinels are retained.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Worksites_Record_Layout_FY2026_Q4.pdf",
+      "values": [
+        "HOUR",
+        "WEEK",
+        "BI-WEEKLY",
+        "MONTH",
+        "YEAR",
+        "HOURLY",
+        "WEEKLY",
+        "BIWEEKLY",
+        "MONTHLY",
+        "YEARLY",
+        "ANNUAL"
+      ]
+    },
+    {
+      "id": "PAY_POSITIVE",
+      "description": "Parsed offered or prevailing wage is positive",
+      "families": [
+        "disclosure",
+        "worksites"
+      ],
+      "scope": "(?:wage_rate_of_pay_(?:from|to)|prevailing_wage)(?:_[1-9][0-9]*)?",
+      "check": "positive",
+      "classification": "potential_anomaly",
+      "severity": "review",
+      "rationale": "Zero values and negative values warrant context or sentinel review.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Worksites_Record_Layout_FY2026_Q4.pdf"
+    },
+    {
+      "id": "PAY_RANGE_ORDER",
+      "description": "Parsed lower wage does not exceed the upper wage",
+      "families": [
+        "disclosure",
+        "worksites"
+      ],
+      "scope": "wage_rate_of_pay_from(?:_[1-9][0-9]*)?",
+      "check": "numeric_order",
+      "classification": "potential_anomaly",
+      "severity": "review",
+      "rationale": "Compare two positive values from the same source slot without unit conversions.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Worksites_Record_Layout_FY2026_Q4.pdf",
+      "peer": "wage_rate_of_pay_to"
+    },
+    {
+      "id": "POSITIVE_WORKERS",
+      "description": "Parsed total or site worker count is positive",
+      "families": [
+        "disclosure",
+        "worksites",
+        "appendix_a"
+      ],
+      "scope": "(?:total_workers|total_worker_positions|worksite_workers(?:_[1-9][0-9]*)?|appx_a_no_of_exempt_workers)",
+      "check": "positive",
+      "classification": "potential_anomaly",
+      "severity": "review",
+      "rationale": "Counts describe distinct form scopes. Zero may have release-specific meanings.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Appendix_A_Record_Layout_FY2026_Q4.pdf"
+    },
+    {
+      "id": "INTEGER_WORKERS",
+      "description": "Parsed worker or worksite count is an integer",
+      "families": [
+        "disclosure",
+        "worksites",
+        "appendix_a"
+      ],
+      "scope": "(?:total_workers|total_worker_positions|worksite_workers(?:_[1-9][0-9]*)?|appx_a_no_of_exempt_workers|total_worksite_locations|new_employment|continued_employment|change_previous_employment|new_concurrent_employment|new_concurrent_emp|change_employer|amended_petition)",
+      "check": "integer",
+      "classification": "potential_anomaly",
+      "severity": "review",
+      "rationale": "Whole-number counts are expected where the observed labels refer to positions, workers or sites.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Record_Layout_FY2026_Q4.pdf"
+    },
+    {
+      "id": "CASE_DATE_ORDER",
+      "description": "Case submission or receipt precedes or matches latest decision date",
+      "families": [
+        "disclosure"
+      ],
+      "scope": "(?:case_submitted|received_date)",
+      "check": "date_order",
+      "classification": "potential_anomaly",
+      "severity": "review",
+      "rationale": "The two historical intake fields are evaluated separately within a release.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/H-1B_FY19_Record_Layout.pdf",
+      "peer": "decision_date"
+    },
+    {
+      "id": "EMPLOYMENT_DATE_ORDER",
+      "description": "Requested employment start precedes or matches end",
+      "families": [
+        "disclosure"
+      ],
+      "scope": "(?:begin_date|employment_start_date|period_of_employment_start_date)",
+      "check": "date_order",
+      "classification": "potential_anomaly",
+      "severity": "review",
+      "rationale": "Employment dates represent the requested interval.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Record_Layout_FY2026_Q4.pdf",
+      "peer_by_field": {
+        "begin_date": "end_date",
+        "employment_start_date": "employment_end_date",
+        "period_of_employment_start_date": "period_of_employment_end_date"
+      }
+    },
+    {
+      "id": "ORIGINAL_CERT_ORDER",
+      "description": "Original certification does not follow the latest decision",
+      "families": [
+        "disclosure"
+      ],
+      "scope": "original_cert_date",
+      "check": "date_order",
+      "classification": "potential_anomaly",
+      "severity": "review",
+      "rationale": "The modern layout describes the prior certification event for a certified-withdrawn case.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Record_Layout_FY2026_Q4.pdf",
+      "peer": "decision_date"
+    },
+    {
+      "id": "DECISION_WINDOW",
+      "description": "Parsed decision date falls in the verified release layout window",
+      "families": [
+        "disclosure"
+      ],
+      "scope": "decision_date",
+      "check": "period",
+      "classification": "potential_anomaly",
+      "severity": "review",
+      "rationale": "Compare parsed dates against the release-specific printed date interval when usable.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Record_Layout_FY2026_Q4.pdf"
+    },
+    {
+      "id": "WAGE_LEVEL_DOMAIN",
+      "description": "Prevailing wage level uses a common source designation",
+      "families": [
+        "disclosure",
+        "worksites"
+      ],
+      "scope": "pw_wage_level(?:_[1-9][0-9]*)?",
+      "check": "domain",
+      "classification": "exploratory_observation",
+      "severity": "information",
+      "rationale": "Different wage sources and source sentinels may use other values.",
+      "evidence": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/FY26Q4/LCA_Worksites_Record_Layout_FY2026_Q4.pdf",
+      "values": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "1",
+        "2",
+        "3",
+        "4",
+        "N/A",
+        "NA"
+      ]
+    }
+  ]
+}

@@ -77,6 +77,8 @@ class WorkbookParts:
 
     sheets: list[SheetPart]
     shared_strings: str | None
+    styles: str | None = None
+    date1904: bool = False
 
 
 def relationship_target(source: str, target: str) -> str:
@@ -124,7 +126,15 @@ def workbook_parts(archive: ZipFile) -> WorkbookParts:
         sheets.append(SheetPart(node.attrib["name"], len(sheets) + 1, node.get("state", "visible"), kind, part))
     if not sheets:
         raise ValueError("Workbook declares no sheets")
-    return WorkbookParts(sheets, relationship_target(workbook_path, strings[0].attrib["Target"]) if strings else None)
+    styles = next((rel for rel in relationships if rel.get("Type", "").endswith("/styles")
+                   and rel.get("TargetMode") != "External"), None)
+    properties = workbook.find("./{*}workbookPr")
+    return WorkbookParts(
+        sheets,
+        relationship_target(workbook_path, strings[0].attrib["Target"]) if strings else None,
+        relationship_target(workbook_path, styles.attrib["Target"]) if styles is not None else None,
+        properties is not None and properties.get("date1904") in {"1", "true"},
+    )
 
 
 def shared_strings(archive: ZipFile, part: str) -> Iterator[str]:
@@ -291,12 +301,17 @@ class WorksheetParser:
 def scan_stream(stream: BinaryIO, shared_nonblank: bytearray) -> WorksheetScan:
     """Parse an entire worksheet through fixed-size decompressed reads."""
     sheet = WorksheetParser(shared_nonblank)
+    parse_stream(stream, sheet)
+    sheet.result.columns.update(sheet.result.columns_after_preview)
+    return sheet.result
+
+
+def parse_stream(stream: BinaryIO, handler: WorksheetParser) -> None:
+    """Drive worksheet event handlers from fixed-size decompressed blocks."""
     parser = expat.ParserCreate()
-    parser.StartElementHandler = sheet.start
-    parser.EndElementHandler = sheet.end
-    parser.CharacterDataHandler = sheet.characters
+    parser.StartElementHandler = handler.start
+    parser.EndElementHandler = handler.end
+    parser.CharacterDataHandler = handler.characters
     while data := stream.read(BLOCK_SIZE):
         parser.Parse(data, False)
     parser.Parse(b"", True)
-    sheet.result.columns.update(sheet.result.columns_after_preview)
-    return sheet.result
