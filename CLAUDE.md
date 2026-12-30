@@ -1,6 +1,6 @@
 # Working rules
 
-Read `docs/plan.md` for the design and `docs/step-1.md` for the current step.
+Read `docs/plan.md` for the design and `docs/step-1.md` for the current step. `docs/decisions.md` explains why each tool was chosen.
 
 ## Data
 
@@ -17,7 +17,9 @@ Read `docs/plan.md` for the design and `docs/step-1.md` for the current step.
 - Alok is an experienced data engineer who is learning AI. Explain AI ideas in data engineering terms, briefly.
 - Parts marked "Alok writes" are for Alok. Offer hints and review them, but do not write them unless asked.
 - Propose a short plan before changing code. Do one task at a time.
-- Prefer the simplest thing that meets the "Done when" list. Ask before adding a tool, service or dependency that is not in the plan.
+- Prefer the simplest thing that meets the "Done when" list. Ask before adding a tool, service or dependency that is not in the plan, and never one that needs a paid plan or API.
+- Build version 1 first. Do not start or prepare for version 2 work until version 1 is published.
+- When a task is finished, add one line to its entry in `docs/decisions.md` saying what actually happened.
 - If a real file contradicts the docs, stop and say so.
 
 ## Code

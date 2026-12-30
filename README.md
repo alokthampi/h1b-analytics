@@ -6,6 +6,7 @@ The data is labor condition applications (LCAs). An LCA is an employer's request
 
 - [Plan](docs/plan.md)
 - [Current step](docs/step-1.md)
+- [Why each tool was chosen](docs/decisions.md)
 
 ## Set up
 

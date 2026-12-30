@@ -1,4 +1,4 @@
-# Step 1: one trusted year and a first dashboard
+# Step 1: one trusted year and a dashboard
 
 Scope: FY2026 only. Four quarterly disclosure files and one worksite file.
 
@@ -16,6 +16,15 @@ Scope: FY2026 only. Four quarterly disclosure files and one worksite file.
 
 Take one task per conversation and per pull request.
 
+### 0. Protect the raw files
+
+Before Claude runs anything against the real files:
+
+- back them up to another drive and compare checksums
+- add a Claude Code `PreToolUse` hook that blocks `git clean` and any command or edit that would change the raw data folder; reading stays allowed
+
+**Alok writes:** the hook's rule. Test it against a dummy folder, never the real one.
+
 ### 1. Convert FY2026 to Parquet
 
 `ingest/convert_lca.py` already reads the workbooks, skips blank rows, drops contact columns by name pattern and writes profiles. It still needs to:
@@ -28,13 +37,15 @@ Take one task per conversation and per pull request.
 
 Known traps: some files have large blocks of blank rows, and some sheets carry the wrong year in their name. Use the file name and the decision dates.
 
+When this works, add one skill, `.claude/skills/check-load/SKILL.md`, that compares a year's row counts with the manifest.
+
 **Alok writes:** `config/columns.csv` (source column, target column, action: keep or drop) and the row-count and uniqueness tests.
 
 ### 2. Load bronze
 
 Create the Databricks Free Edition workspace, upload the Parquet files to a Unity Catalog volume, and load them as text with `source_file` and `loaded_at`. Check that dbt Core connects before going further.
 
-### 3. Build silver
+### 3. Build silver with dbt
 
 Clean types, one spelling per status, annual pay, and a flag for wages that look like the wrong unit. Flag them; do not correct or delete them.
 
@@ -45,7 +56,7 @@ Clean types, one spelling per status, annual pay, and a flag for wages that look
 - `fact_case_event`: one row per case number and decision date
 - `fact_worksite`: one row per worksite row in the source
 - `case_current`: the latest event for each case
-- `dim_employer`: employer names as filed; matching comes in step 3
+- `dim_employer`: employer names as filed; matching comes in version 2
 - summary tables that hold the shared metrics
 
 Keep E-3 and H-1B1 rows, with a visa class column to filter on.
