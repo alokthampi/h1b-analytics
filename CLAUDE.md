@@ -8,6 +8,8 @@ Read `docs/plan.md` for the design and `docs/step-1.md` for the current step.
 - Never commit anything under `data/`.
 - Drop personal contact columns and worksite street addresses while reading. They must not reach a table, a log or a cloud service.
 - Bronze keeps values as text. Types and business rules belong in silver, each with a dbt test.
+- Calculate each shared metric once, in gold. Tableau and the agent only read it.
+- Tableau Public is public. Send it summary tables only, never row-level data.
 - An LCA is not a visa approval. Never label a metric as an approval rate or a sponsor grade.
 
 ## Working with Alok
@@ -20,6 +22,7 @@ Read `docs/plan.md` for the design and `docs/step-1.md` for the current step.
 
 ## Code
 
+- Dashboards are built in Tableau Public. Streamlit is only for the agent's chat page.
 - The laptop runs Windows and PowerShell. Run tests with `python -m pytest`, and report real row counts, not only passing tests.
 - Read workbooks row by row; they are large.
 - From step 2, judge agent changes by the evaluation score, not by a few good answers.

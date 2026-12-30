@@ -8,7 +8,8 @@ Scope: FY2026 only. Four quarterly disclosure files and one worksite file.
 - [ ] Case number plus decision date is unique in the case events
 - [ ] A test finds no contact columns and no worksite street addresses
 - [ ] A second run changes nothing
-- [ ] The employer page loads with Databricks stopped
+- [ ] Load and test results are recorded in the audit tables
+- [ ] The employer dashboard totals match gold, and it loads with Databricks stopped
 - [ ] 10 metric definitions are written down
 
 ## Tasks
@@ -45,11 +46,18 @@ Clean types, one spelling per status, annual pay, and a flag for wages that look
 - `fact_worksite`: one row per worksite row in the source
 - `case_current`: the latest event for each case
 - `dim_employer`: employer names as filed; matching comes in step 3
+- summary tables that hold the shared metrics
 
 Keep E-3 and H-1B1 rows, with a visa class column to filter on.
 
 **Alok writes:** 10 metric definitions, in plain English beside the SQL. The agent will read them in step 2.
 
-### 5. Publish and show
+### 5. Run it as one job
 
-Export gold to Parquet, record its size, and build one Streamlit employer page that reads it with DuckDB.
+Run tasks 2 to 4 as one Lakeflow Job. Record each run in two audit tables: `audit_load` (file, checksum, row counts, time) and `audit_test` (test, result, time).
+
+### 6. Publish and show
+
+Export gold to Parquet for the agent and the summary tables to CSV for Tableau. Record the size of both. Alok builds one employer dashboard in Tableau Public by hand. Claude prepares the files and checks the totals.
+
+Before publishing, confirm the CSV files hold summary rows only: no contact columns, street addresses or case numbers.
