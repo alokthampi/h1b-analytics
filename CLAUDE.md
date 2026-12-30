@@ -1,9 +1,26 @@
 # Working rules
 
-- `data/` holds the only working copy of the raw DOL files. Never modify, move or delete anything in `data/raw`, never commit anything under `data/`, and never run `git clean -x`.
-- LCA records are not visa approvals. Never label a metric as an approval rate or a sponsor grade.
-- Remove personal contact columns before data leaves the laptop.
-- Bronze keeps values as text. Types and business rules belong in silver, with a dbt test for each rule.
-- Alok is learning AI. Leave the parts marked "You decide" or "You write" for them, and explain AI ideas in data engineering terms.
-- Every agent change is judged by the evaluation score, not by a few good answers.
-- Run `python -m pytest` before proposing a change. Ask before merging to `main`.
+Read `docs/plan.md` for the design and `docs/step-1.md` for the current step.
+
+## Data
+
+- The raw DOL files are outside this folder and are the only copy. Never modify, move or delete them. Never run `git clean -x` in any checkout that holds them.
+- Never commit anything under `data/`.
+- Drop personal contact columns and worksite street addresses while reading. They must not reach a table, a log or a cloud service.
+- Bronze keeps values as text. Types and business rules belong in silver, each with a dbt test.
+- An LCA is not a visa approval. Never label a metric as an approval rate or a sponsor grade.
+
+## Working with Alok
+
+- Alok is an experienced data engineer who is learning AI. Explain AI ideas in data engineering terms, briefly.
+- Parts marked "Alok writes" are for Alok. Offer hints and review them, but do not write them unless asked.
+- Propose a short plan before changing code. Do one task at a time.
+- Prefer the simplest thing that meets the "Done when" list. Ask before adding a tool, service or dependency that is not in the plan.
+- If a real file contradicts the docs, stop and say so.
+
+## Code
+
+- The laptop runs Windows and PowerShell. Run tests with `python -m pytest`, and report real row counts, not only passing tests.
+- Read workbooks row by row; they are large.
+- From step 2, judge agent changes by the evaluation score, not by a few good answers.
+- Work on a branch, open a pull request, and ask before merging to `main`.
